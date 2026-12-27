@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Project Management Coordinator</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+      line-height: 1.6;
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 2rem;
+      color: #333;
+      background: #f8f9fa;
+    }
+    header {
+      text-align: center;
+      margin-bottom: 2rem;
+      padding: 2rem;
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    }
+    h1 { margin: 0 0 0.5rem; color: #1a1a1a; }
+    .subtitle { color: #666; font-size: 1.1rem; }
+    .card {
+      background: white;
+      padding: 1.5rem;
+      margin: 1rem 0;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    }
+    h2 { margin-top: 0; color: #2563eb; }
+    ul { padding-left: 1.2rem; }
+    a { color: #2563eb; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .links { display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 1rem; }
+    .btn {
+      display: inline-block;
+      padding: 0.6rem 1.2rem;
+      background: #2563eb;
+      color: white;
+      border-radius: 8px;
+      font-weight: 500;
+    }
+    .btn:hover { background: #1d4ed8; text-decoration: none; }
+    footer { text-align: center; margin-top: 3rem; color: #888; font-size: 0.9rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Project Management Coordinator</h1>
+    <p class="subtitle">Cross-department project coordination with Grok Bots</p>
+  </header>
+
+  <div class="card">
+    <h2>What it does</h2>
+    <ul>
+      <li>Coordinates status, risks, resources, and budgets across all departments</li>
+      <li>Generates clear status summaries and highlights blockers</li>
+      <li>Flags decisions that need human approval</li>
+      <li>Supports scheduled routines (daily/weekly digests)</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>Architecture</h2>
+    <p>Orchestrator agent + specialist agents (Delivery, Finance, HR/Resources, Risk &amp; Reporting).</p>
+    <p>Bounded roles, structured handoffs, and human-in-the-loop for high-stakes decisions.</p>
+  </div>
+
+  <div class="card">
+    <h2>Documentation</h2>
+    <div class="links">
+      <a class="btn" href="README.md">README</a>
+      <a class="btn" href="ARCHITECTURE.md">Architecture</a>
+      <a class="btn" href="PROMPTS.md">Prompts</a>
+      <a class="btn" href="SETUP.md">Setup</a>
+    </div>
+    <p style="margin-top:1.5rem">Examples:</p>
+    <ul>
+      <li><a href="examples/weekly-status-template.md">Weekly Status Report Template</a></li>
+      <li><a href="examples/risk-register-template.md">Risk Register Template</a></li>
+    </ul>
+  </div>
+
+  <footer>
+    Published with GitHub Pages &bull; <a href="https://github.com/polarisbelgium/polarisbelgium">View on GitHub</a>
+  </footer>
+</body>
+</html>
