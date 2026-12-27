@@ -31,7 +31,7 @@
     }
     .login-box h1 { text-align: center; margin-bottom: 0.5rem; color: #7dd3fc; }
     .login-box p { text-align: center; color: #94a3b8; margin-bottom: 1.5rem; font-size: 0.9rem; }
-    input {
+    input, select {
       width: 100%;
       padding: 0.75rem 1rem;
       margin-bottom: 1rem;
@@ -41,21 +41,23 @@
       color: white;
       font-size: 1rem;
     }
-    input:focus { outline: none; border-color: #38bdf8; box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.2); }
+    input:focus, select:focus { outline: none; border-color: #38bdf8; box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.2); }
     button {
-      width: 100%;
-      padding: 0.8rem;
+      padding: 0.7rem 1.2rem;
       background: linear-gradient(135deg, #0ea5e9, #6366f1);
       border: none;
       border-radius: 8px;
       color: white;
       font-weight: 600;
       cursor: pointer;
-      font-size: 1rem;
+      font-size: 0.95rem;
       transition: transform 0.1s, box-shadow 0.2s;
     }
     button:hover { transform: translateY(-1px); box-shadow: 0 0 20px rgba(14, 165, 233, 0.5); }
-    .dashboard { display: none; padding: 1.5rem; }
+    button.approve { background: linear-gradient(135deg, #22c55e, #16a34a); }
+    button.reject { background: linear-gradient(135deg, #ef4444, #dc2626); }
+    button.small { padding: 0.4rem 0.8rem; font-size: 0.8rem; }
+    .dashboard { display: none; padding: 1.5rem; max-width: 1200px; margin: 0 auto; }
     .header {
       display: flex;
       justify-content: space-between;
@@ -65,11 +67,11 @@
       border-bottom: 1px solid rgba(100, 180, 255, 0.2);
     }
     .header h1 { font-size: 1.5rem; color: #7dd3fc; }
-    .logout { width: auto; padding: 0.5rem 1rem; background: rgba(239, 68, 68, 0.2); border: 1px solid rgba(239, 68, 68, 0.4); }
+    .logout { background: rgba(239, 68, 68, 0.2); border: 1px solid rgba(239, 68, 68, 0.4); }
     .logout:hover { background: rgba(239, 68, 68, 0.35); }
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
       gap: 1.2rem;
       margin-bottom: 2rem;
     }
@@ -81,7 +83,6 @@
       cursor: pointer;
       transition: all 0.25s;
       position: relative;
-      overflow: hidden;
     }
     .dept-card::before {
       content: '';
@@ -89,20 +90,17 @@
       top: 0; left: 0; right: 0; height: 3px;
       background: linear-gradient(90deg, #0ea5e9, #6366f1, #a855f7);
     }
-    .dept-card:hover {
+    .dept-card:hover, .dept-card.active {
       transform: translateY(-4px);
       border-color: rgba(100, 180, 255, 0.6);
       box-shadow: 0 8px 30px rgba(0, 150, 255, 0.25);
     }
-    .dept-card.active {
-      border-color: #38bdf8;
-      box-shadow: 0 0 25px rgba(56, 189, 248, 0.4);
-    }
+    .dept-card.active { border-color: #38bdf8; box-shadow: 0 0 25px rgba(56, 189, 248, 0.4); }
     .dept-icon { font-size: 1.8rem; margin-bottom: 0.5rem; }
     .dept-card h3 { font-size: 1.1rem; margin-bottom: 0.3rem; color: #e0f2fe; }
-    .dept-card .status { font-size: 0.85rem; color: #4ade80; }
-    .dept-card .status.warn { color: #fbbf24; }
-    .dept-card .status.bad { color: #f87171; }
+    .badge { display: inline-block; padding: 0.15rem 0.5rem; border-radius: 999px; font-size: 0.75rem; margin-top: 0.4rem; }
+    .badge.pending { background: rgba(251, 191, 36, 0.2); color: #fbbf24; }
+    .badge.approved { background: rgba(34, 197, 94, 0.2); color: #4ade80; }
     .panel {
       background: rgba(15, 23, 42, 0.85);
       border: 1px solid rgba(100, 180, 255, 0.2);
@@ -111,20 +109,22 @@
       margin-top: 1rem;
     }
     .panel h2 { color: #7dd3fc; margin-bottom: 1rem; font-size: 1.2rem; }
-    .project-form { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1rem; }
-    .project-form input { flex: 1; min-width: 180px; margin: 0; }
-    .project-list { margin-top: 1rem; }
-    .project-item {
+    .task-form { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1rem; }
+    .task-form input, .task-form select { flex: 1; min-width: 160px; margin: 0; }
+    .task-item {
       background: rgba(30, 41, 59, 0.6);
-      padding: 0.8rem 1rem;
+      padding: 0.9rem 1rem;
       border-radius: 8px;
-      margin-bottom: 0.5rem;
+      margin-bottom: 0.6rem;
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 1rem;
     }
-    .cmd-buttons { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: 1rem; }
-    .cmd-buttons button { width: auto; padding: 0.5rem 1rem; font-size: 0.85rem; }
+    .task-item.approved { border-left: 3px solid #22c55e; }
+    .task-item.pending { border-left: 3px solid #fbbf24; }
+    .task-item.rejected { border-left: 3px solid #ef4444; opacity: 0.7; }
+    .task-actions { display: flex; gap: 0.4rem; }
     .hidden { display: none !important; }
   </style>
 </head>
@@ -132,7 +132,7 @@
   <div id="login" class="login-screen">
     <div class="login-box">
       <h1>Control Center</h1>
-      <p>Sign in to monitor and command projects</p>
+      <p>Sign in to assign and approve department tasks</p>
       <input type="text" id="username" placeholder="Username" value="admin">
       <input type="password" id="password" placeholder="Password" value="demo">
       <button onclick="login()">Sign In</button>
@@ -148,109 +148,122 @@
     <div class="grid" id="deptGrid"></div>
 
     <div class="panel">
-      <h2>Upload / Create Project</h2>
-      <div class="project-form">
-        <input type="text" id="projName" placeholder="Project name">
-        <input type="text" id="projOwner" placeholder="Owner / Department">
-        <button onclick="addProject()">Add Project</button>
+      <h2>Assign Task to Department</h2>
+      <div class="task-form">
+        <select id="taskDept"></select>
+        <input type="text" id="taskTitle" placeholder="Task description">
+        <button onclick="addTask()">Assign Task</button>
       </div>
-      <div class="project-list" id="projectList"></div>
+      <p style="color:#64748b;font-size:0.85rem">Tasks start as <strong>Pending</strong>. Departments can only execute after you click Approve.</p>
     </div>
 
-    <div class="panel" id="detailPanel" class="hidden">
-      <h2 id="detailTitle">Department Details</h2>
-      <p id="detailBody">Select a department card above.</p>
-      <div class="cmd-buttons">
-        <button onclick="command('status')">Request Status</button>
-        <button onclick="command('risk')">Risk Report</button>
-        <button onclick="command('resource')">Resource Check</button>
-        <button onclick="command('approve')">Flag for Approval</button>
-      </div>
+    <div class="panel" id="deptPanel" class="hidden">
+      <h2 id="deptTitle">Department Tasks</h2>
+      <div id="taskList"></div>
     </div>
   </div>
 
   <script>
     const departments = [
-      { id: 'finance', name: 'Finance', icon: '💰', status: 'On track', cls: 'status', detail: 'Budget tracking, forecasts, cost control. 3 projects within budget.' },
-      { id: 'hr', name: 'HR / Resources', icon: '👥', status: '2 open requests', cls: 'status warn', detail: 'Resource allocation and staffing. 2 pending assignment requests.' },
-      { id: 'eng', name: 'Engineering', icon: '🚀', status: 'Active', cls: 'status', detail: 'Delivery progress, sprint status, technical risks.' },
-      { id: 'ops', name: 'Operations', icon: '⚙️', status: 'Stable', cls: 'status', detail: 'Process execution, logistics, operational SLAs.' },
-      { id: 'mkt', name: 'Marketing', icon: '📣', status: 'Campaign live', cls: 'status', detail: 'Campaigns, content, market feedback loops.' },
-      { id: 'proc', name: 'Procurement', icon: '📦', status: '1 delayed', cls: 'status warn', detail: 'Vendor management, purchase orders, contracts.' },
-      { id: 'risk', name: 'Risk & Reporting', icon: '🛡️', status: 'Monitoring', cls: 'status', detail: 'Cross-department risk register and executive summaries.' },
-      { id: 'docs', name: 'Document Mgmt', icon: '📁', status: 'Up to date', cls: 'status', detail: 'Central repository for project artifacts and decisions.' }
+      { id: 'finance', name: 'Finance', icon: '💰' },
+      { id: 'hr', name: 'HR / Resources', icon: '👥' },
+      { id: 'eng', name: 'Engineering', icon: '🚀' },
+      { id: 'ops', name: 'Operations', icon: '⚙️' },
+      { id: 'mkt', name: 'Marketing', icon: '📣' },
+      { id: 'proc', name: 'Procurement', icon: '📦' },
+      { id: 'risk', name: 'Risk & Reporting', icon: '🛡️' },
+      { id: 'docs', name: 'Document Mgmt', icon: '📁' }
     ];
 
-    let projects = JSON.parse(localStorage.getItem('pmProjects') || '[]');
+    let tasks = JSON.parse(localStorage.getItem('pmTasks') || '[]');
     let selectedDept = null;
 
     function renderDepts() {
       const grid = document.getElementById('deptGrid');
-      grid.innerHTML = departments.map(d => `
-        <div class="dept-card" onclick="selectDept('${d.id}')">
-          <div class="dept-icon">${d.icon}</div>
-          <h3>${d.name}</h3>
-          <div class="${d.cls}">${d.status}</div>
-        </div>
-      `).join('');
+      grid.innerHTML = departments.map(d => {
+        const pending = tasks.filter(t => t.dept === d.id && t.status === 'pending').length;
+        const approved = tasks.filter(t => t.dept === d.id && t.status === 'approved').length;
+        return `
+          <div class="dept-card" onclick="selectDept('${d.id}')">
+            <div class="dept-icon">${d.icon}</div>
+            <h3>${d.name}</h3>
+            ${pending ? `<span class="badge pending">${pending} pending</span>` : ''}
+            ${approved ? `<span class="badge approved">${approved} approved</span>` : ''}
+          </div>
+        `;
+      }).join('');
+
+      const sel = document.getElementById('taskDept');
+      sel.innerHTML = departments.map(d => `<option value="${d.id}">${d.name}</option>`).join('');
     }
 
     function selectDept(id) {
-      selectedDept = departments.find(d => d.id === id);
+      selectedDept = id;
+      const dept = departments.find(d => d.id === id);
       document.querySelectorAll('.dept-card').forEach(c => c.classList.remove('active'));
       event.currentTarget.classList.add('active');
-      document.getElementById('detailTitle').textContent = selectedDept.name;
-      document.getElementById('detailBody').textContent = selectedDept.detail;
-      document.getElementById('detailPanel').classList.remove('hidden');
+      document.getElementById('deptTitle').textContent = dept.name + ' Tasks';
+      document.getElementById('deptPanel').classList.remove('hidden');
+      renderTasks();
     }
 
-    function renderProjects() {
-      const list = document.getElementById('projectList');
-      if (!projects.length) {
-        list.innerHTML = '<p style="color:#64748b">No projects yet. Add one above.</p>';
+    function renderTasks() {
+      const list = document.getElementById('taskList');
+      const deptTasks = tasks.filter(t => t.dept === selectedDept);
+      if (!deptTasks.length) {
+        list.innerHTML = '<p style="color:#64748b">No tasks assigned yet.</p>';
         return;
       }
-      list.innerHTML = projects.map((p, i) => `
-        <div class="project-item">
-          <span><strong>${p.name}</strong> — ${p.owner}</span>
-          <button style="width:auto;padding:0.3rem 0.7rem;background:#ef4444" onclick="removeProject(${i})">Remove</button>
-        </div>
-      `).join('');
+      list.innerHTML = deptTasks.map((t, idx) => {
+        const globalIdx = tasks.indexOf(t);
+        return `
+          <div class="task-item ${t.status}">
+            <div>
+              <strong>${t.title}</strong><br>
+              <small style="color:#94a3b8">Status: ${t.status.toUpperCase()}</small>
+            </div>
+            <div class="task-actions">
+              ${t.status === 'pending' ? `
+                <button class="small approve" onclick="setStatus(${globalIdx}, 'approved')">Approve</button>
+                <button class="small reject" onclick="setStatus(${globalIdx}, 'rejected')">Reject</button>
+              ` : ''}
+              ${t.status === 'approved' ? `<span style="color:#4ade80;font-size:0.85rem">Ready to execute</span>` : ''}
+              <button class="small reject" onclick="deleteTask(${globalIdx})">Delete</button>
+            </div>
+          </div>
+        `;
+      }).join('');
     }
 
-    function addProject() {
-      const name = document.getElementById('projName').value.trim();
-      const owner = document.getElementById('projOwner').value.trim();
-      if (!name) return alert('Enter a project name');
-      projects.push({ name, owner: owner || 'Unassigned' });
-      localStorage.setItem('pmProjects', JSON.stringify(projects));
-      document.getElementById('projName').value = '';
-      document.getElementById('projOwner').value = '';
-      renderProjects();
+    function addTask() {
+      const dept = document.getElementById('taskDept').value;
+      const title = document.getElementById('taskTitle').value.trim();
+      if (!title) return alert('Enter a task description');
+      tasks.push({ dept, title, status: 'pending', id: Date.now() });
+      localStorage.setItem('pmTasks', JSON.stringify(tasks));
+      document.getElementById('taskTitle').value = '';
+      renderDepts();
+      if (selectedDept === dept) renderTasks();
     }
 
-    function removeProject(i) {
-      projects.splice(i, 1);
-      localStorage.setItem('pmProjects', JSON.stringify(projects));
-      renderProjects();
+    function setStatus(idx, status) {
+      tasks[idx].status = status;
+      localStorage.setItem('pmTasks', JSON.stringify(tasks));
+      renderDepts();
+      renderTasks();
     }
 
-    function command(type) {
-      if (!selectedDept) return alert('Select a department first');
-      const actions = {
-        status: 'Status request sent',
-        risk: 'Risk report requested',
-        resource: 'Resource check initiated',
-        approve: 'Item flagged for human approval'
-      };
-      alert(`${actions[type]} for ${selectedDept.name}.\n\n(In production this would trigger the Project Management Coordinator bot.)`);
+    function deleteTask(idx) {
+      tasks.splice(idx, 1);
+      localStorage.setItem('pmTasks', JSON.stringify(tasks));
+      renderDepts();
+      renderTasks();
     }
 
     function login() {
       document.getElementById('login').style.display = 'none';
       document.getElementById('dash').style.display = 'block';
       renderDepts();
-      renderProjects();
     }
 
     function logout() {
