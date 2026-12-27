@@ -3,90 +3,260 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Project Management Coordinator</title>
+  <title>Project Control Center</title>
   <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
-      line-height: 1.6;
-      max-width: 800px;
-      margin: 0 auto;
-      padding: 2rem;
-      color: #333;
-      background: #f8f9fa;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: #0a0e1a;
+      color: #e0e6ff;
+      min-height: 100vh;
+      background-image: radial-gradient(circle at 20% 30%, rgba(0, 150, 255, 0.08), transparent 40%),
+                        radial-gradient(circle at 80% 70%, rgba(100, 0, 255, 0.06), transparent 40%);
     }
-    header {
-      text-align: center;
-      margin-bottom: 2rem;
-      padding: 2rem;
-      background: white;
-      border-radius: 12px;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    .login-screen {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
     }
-    h1 { margin: 0 0 0.5rem; color: #1a1a1a; }
-    .subtitle { color: #666; font-size: 1.1rem; }
-    .card {
-      background: white;
-      padding: 1.5rem;
-      margin: 1rem 0;
-      border-radius: 12px;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    .login-box {
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(100, 180, 255, 0.3);
+      border-radius: 16px;
+      padding: 2.5rem;
+      width: 380px;
+      box-shadow: 0 0 40px rgba(0, 150, 255, 0.2);
+      backdrop-filter: blur(10px);
     }
-    h2 { margin-top: 0; color: #2563eb; }
-    ul { padding-left: 1.2rem; }
-    a { color: #2563eb; text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    .links { display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 1rem; }
-    .btn {
-      display: inline-block;
-      padding: 0.6rem 1.2rem;
-      background: #2563eb;
-      color: white;
+    .login-box h1 { text-align: center; margin-bottom: 0.5rem; color: #7dd3fc; }
+    .login-box p { text-align: center; color: #94a3b8; margin-bottom: 1.5rem; font-size: 0.9rem; }
+    input {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      margin-bottom: 1rem;
+      background: rgba(30, 41, 59, 0.8);
+      border: 1px solid rgba(100, 180, 255, 0.3);
       border-radius: 8px;
-      font-weight: 500;
+      color: white;
+      font-size: 1rem;
     }
-    .btn:hover { background: #1d4ed8; text-decoration: none; }
-    footer { text-align: center; margin-top: 3rem; color: #888; font-size: 0.9rem; }
+    input:focus { outline: none; border-color: #38bdf8; box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.2); }
+    button {
+      width: 100%;
+      padding: 0.8rem;
+      background: linear-gradient(135deg, #0ea5e9, #6366f1);
+      border: none;
+      border-radius: 8px;
+      color: white;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 1rem;
+      transition: transform 0.1s, box-shadow 0.2s;
+    }
+    button:hover { transform: translateY(-1px); box-shadow: 0 0 20px rgba(14, 165, 233, 0.5); }
+    .dashboard { display: none; padding: 1.5rem; }
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.5rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid rgba(100, 180, 255, 0.2);
+    }
+    .header h1 { font-size: 1.5rem; color: #7dd3fc; }
+    .logout { width: auto; padding: 0.5rem 1rem; background: rgba(239, 68, 68, 0.2); border: 1px solid rgba(239, 68, 68, 0.4); }
+    .logout:hover { background: rgba(239, 68, 68, 0.35); }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.2rem;
+      margin-bottom: 2rem;
+    }
+    .dept-card {
+      background: linear-gradient(145deg, rgba(15, 23, 42, 0.9), rgba(30, 41, 59, 0.7));
+      border: 1px solid rgba(100, 180, 255, 0.25);
+      border-radius: 14px;
+      padding: 1.3rem;
+      cursor: pointer;
+      transition: all 0.25s;
+      position: relative;
+      overflow: hidden;
+    }
+    .dept-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0; height: 3px;
+      background: linear-gradient(90deg, #0ea5e9, #6366f1, #a855f7);
+    }
+    .dept-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(100, 180, 255, 0.6);
+      box-shadow: 0 8px 30px rgba(0, 150, 255, 0.25);
+    }
+    .dept-card.active {
+      border-color: #38bdf8;
+      box-shadow: 0 0 25px rgba(56, 189, 248, 0.4);
+    }
+    .dept-icon { font-size: 1.8rem; margin-bottom: 0.5rem; }
+    .dept-card h3 { font-size: 1.1rem; margin-bottom: 0.3rem; color: #e0f2fe; }
+    .dept-card .status { font-size: 0.85rem; color: #4ade80; }
+    .dept-card .status.warn { color: #fbbf24; }
+    .dept-card .status.bad { color: #f87171; }
+    .panel {
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(100, 180, 255, 0.2);
+      border-radius: 14px;
+      padding: 1.5rem;
+      margin-top: 1rem;
+    }
+    .panel h2 { color: #7dd3fc; margin-bottom: 1rem; font-size: 1.2rem; }
+    .project-form { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1rem; }
+    .project-form input { flex: 1; min-width: 180px; margin: 0; }
+    .project-list { margin-top: 1rem; }
+    .project-item {
+      background: rgba(30, 41, 59, 0.6);
+      padding: 0.8rem 1rem;
+      border-radius: 8px;
+      margin-bottom: 0.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .cmd-buttons { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: 1rem; }
+    .cmd-buttons button { width: auto; padding: 0.5rem 1rem; font-size: 0.85rem; }
+    .hidden { display: none !important; }
   </style>
 </head>
 <body>
-  <header>
-    <h1>Project Management Coordinator</h1>
-    <p class="subtitle">Cross-department project coordination with Grok Bots</p>
-  </header>
-
-  <div class="card">
-    <h2>What it does</h2>
-    <ul>
-      <li>Coordinates status, risks, resources, and budgets across all departments</li>
-      <li>Generates clear status summaries and highlights blockers</li>
-      <li>Flags decisions that need human approval</li>
-      <li>Supports scheduled routines (daily/weekly digests)</li>
-    </ul>
-  </div>
-
-  <div class="card">
-    <h2>Architecture</h2>
-    <p>Orchestrator agent + specialist agents (Delivery, Finance, HR/Resources, Risk &amp; Reporting).</p>
-    <p>Bounded roles, structured handoffs, and human-in-the-loop for high-stakes decisions.</p>
-  </div>
-
-  <div class="card">
-    <h2>Documentation</h2>
-    <div class="links">
-      <a class="btn" href="README.md">README</a>
-      <a class="btn" href="ARCHITECTURE.md">Architecture</a>
-      <a class="btn" href="PROMPTS.md">Prompts</a>
-      <a class="btn" href="SETUP.md">Setup</a>
+  <div id="login" class="login-screen">
+    <div class="login-box">
+      <h1>Control Center</h1>
+      <p>Sign in to monitor and command projects</p>
+      <input type="text" id="username" placeholder="Username" value="admin">
+      <input type="password" id="password" placeholder="Password" value="demo">
+      <button onclick="login()">Sign In</button>
     </div>
-    <p style="margin-top:1.5rem">Examples:</p>
-    <ul>
-      <li><a href="examples/weekly-status-template.md">Weekly Status Report Template</a></li>
-      <li><a href="examples/risk-register-template.md">Risk Register Template</a></li>
-    </ul>
   </div>
 
-  <footer>
-    Published with GitHub Pages &bull; <a href="https://github.com/polarisbelgium/polarisbelgium">View on GitHub</a>
-  </footer>
+  <div id="dash" class="dashboard">
+    <div class="header">
+      <h1>Project Control Center</h1>
+      <button class="logout" onclick="logout()">Sign Out</button>
+    </div>
+
+    <div class="grid" id="deptGrid"></div>
+
+    <div class="panel">
+      <h2>Upload / Create Project</h2>
+      <div class="project-form">
+        <input type="text" id="projName" placeholder="Project name">
+        <input type="text" id="projOwner" placeholder="Owner / Department">
+        <button onclick="addProject()">Add Project</button>
+      </div>
+      <div class="project-list" id="projectList"></div>
+    </div>
+
+    <div class="panel" id="detailPanel" class="hidden">
+      <h2 id="detailTitle">Department Details</h2>
+      <p id="detailBody">Select a department card above.</p>
+      <div class="cmd-buttons">
+        <button onclick="command('status')">Request Status</button>
+        <button onclick="command('risk')">Risk Report</button>
+        <button onclick="command('resource')">Resource Check</button>
+        <button onclick="command('approve')">Flag for Approval</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const departments = [
+      { id: 'finance', name: 'Finance', icon: '💰', status: 'On track', cls: 'status', detail: 'Budget tracking, forecasts, cost control. 3 projects within budget.' },
+      { id: 'hr', name: 'HR / Resources', icon: '👥', status: '2 open requests', cls: 'status warn', detail: 'Resource allocation and staffing. 2 pending assignment requests.' },
+      { id: 'eng', name: 'Engineering', icon: '🚀', status: 'Active', cls: 'status', detail: 'Delivery progress, sprint status, technical risks.' },
+      { id: 'ops', name: 'Operations', icon: '⚙️', status: 'Stable', cls: 'status', detail: 'Process execution, logistics, operational SLAs.' },
+      { id: 'mkt', name: 'Marketing', icon: '📣', status: 'Campaign live', cls: 'status', detail: 'Campaigns, content, market feedback loops.' },
+      { id: 'proc', name: 'Procurement', icon: '📦', status: '1 delayed', cls: 'status warn', detail: 'Vendor management, purchase orders, contracts.' },
+      { id: 'risk', name: 'Risk & Reporting', icon: '🛡️', status: 'Monitoring', cls: 'status', detail: 'Cross-department risk register and executive summaries.' },
+      { id: 'docs', name: 'Document Mgmt', icon: '📁', status: 'Up to date', cls: 'status', detail: 'Central repository for project artifacts and decisions.' }
+    ];
+
+    let projects = JSON.parse(localStorage.getItem('pmProjects') || '[]');
+    let selectedDept = null;
+
+    function renderDepts() {
+      const grid = document.getElementById('deptGrid');
+      grid.innerHTML = departments.map(d => `
+        <div class="dept-card" onclick="selectDept('${d.id}')">
+          <div class="dept-icon">${d.icon}</div>
+          <h3>${d.name}</h3>
+          <div class="${d.cls}">${d.status}</div>
+        </div>
+      `).join('');
+    }
+
+    function selectDept(id) {
+      selectedDept = departments.find(d => d.id === id);
+      document.querySelectorAll('.dept-card').forEach(c => c.classList.remove('active'));
+      event.currentTarget.classList.add('active');
+      document.getElementById('detailTitle').textContent = selectedDept.name;
+      document.getElementById('detailBody').textContent = selectedDept.detail;
+      document.getElementById('detailPanel').classList.remove('hidden');
+    }
+
+    function renderProjects() {
+      const list = document.getElementById('projectList');
+      if (!projects.length) {
+        list.innerHTML = '<p style="color:#64748b">No projects yet. Add one above.</p>';
+        return;
+      }
+      list.innerHTML = projects.map((p, i) => `
+        <div class="project-item">
+          <span><strong>${p.name}</strong> — ${p.owner}</span>
+          <button style="width:auto;padding:0.3rem 0.7rem;background:#ef4444" onclick="removeProject(${i})">Remove</button>
+        </div>
+      `).join('');
+    }
+
+    function addProject() {
+      const name = document.getElementById('projName').value.trim();
+      const owner = document.getElementById('projOwner').value.trim();
+      if (!name) return alert('Enter a project name');
+      projects.push({ name, owner: owner || 'Unassigned' });
+      localStorage.setItem('pmProjects', JSON.stringify(projects));
+      document.getElementById('projName').value = '';
+      document.getElementById('projOwner').value = '';
+      renderProjects();
+    }
+
+    function removeProject(i) {
+      projects.splice(i, 1);
+      localStorage.setItem('pmProjects', JSON.stringify(projects));
+      renderProjects();
+    }
+
+    function command(type) {
+      if (!selectedDept) return alert('Select a department first');
+      const actions = {
+        status: 'Status request sent',
+        risk: 'Risk report requested',
+        resource: 'Resource check initiated',
+        approve: 'Item flagged for human approval'
+      };
+      alert(`${actions[type]} for ${selectedDept.name}.\n\n(In production this would trigger the Project Management Coordinator bot.)`);
+    }
+
+    function login() {
+      document.getElementById('login').style.display = 'none';
+      document.getElementById('dash').style.display = 'block';
+      renderDepts();
+      renderProjects();
+    }
+
+    function logout() {
+      document.getElementById('dash').style.display = 'none';
+      document.getElementById('login').style.display = 'flex';
+    }
+  </script>
 </body>
 </html>
