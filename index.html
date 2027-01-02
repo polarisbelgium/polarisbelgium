@@ -2,274 +2,109 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Project Control Center</title>
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-      background: #0a0e1a;
-      color: #e0e6ff;
-      min-height: 100vh;
-      background-image: radial-gradient(circle at 20% 30%, rgba(0, 150, 255, 0.08), transparent 40%),
-                        radial-gradient(circle at 80% 70%, rgba(100, 0, 255, 0.06), transparent 40%);
-    }
-    .login-screen {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 100vh;
-    }
-    .login-box {
-      background: rgba(15, 23, 42, 0.85);
-      border: 1px solid rgba(100, 180, 255, 0.3);
-      border-radius: 16px;
-      padding: 2.5rem;
-      width: 380px;
-      box-shadow: 0 0 40px rgba(0, 150, 255, 0.2);
-      backdrop-filter: blur(10px);
-    }
-    .login-box h1 { text-align: center; margin-bottom: 0.5rem; color: #7dd3fc; }
-    .login-box p { text-align: center; color: #94a3b8; margin-bottom: 1.5rem; font-size: 0.9rem; }
-    input, select {
-      width: 100%;
-      padding: 0.75rem 1rem;
-      margin-bottom: 1rem;
-      background: rgba(30, 41, 59, 0.8);
-      border: 1px solid rgba(100, 180, 255, 0.3);
-      border-radius: 8px;
-      color: white;
-      font-size: 1rem;
-    }
-    input:focus, select:focus { outline: none; border-color: #38bdf8; box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.2); }
-    button {
-      padding: 0.7rem 1.2rem;
-      background: linear-gradient(135deg, #0ea5e9, #6366f1);
-      border: none;
-      border-radius: 8px;
-      color: white;
-      font-weight: 600;
-      cursor: pointer;
-      font-size: 0.95rem;
-      transition: transform 0.1s, box-shadow 0.2s;
-    }
-    button:hover { transform: translateY(-1px); box-shadow: 0 0 20px rgba(14, 165, 233, 0.5); }
-    button.approve { background: linear-gradient(135deg, #22c55e, #16a34a); }
-    button.reject { background: linear-gradient(135deg, #ef4444, #dc2626); }
-    button.small { padding: 0.4rem 0.8rem; font-size: 0.8rem; }
-    .dashboard { display: none; padding: 1.5rem; max-width: 1200px; margin: 0 auto; }
-    .header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 1.5rem;
-      padding-bottom: 1rem;
-      border-bottom: 1px solid rgba(100, 180, 255, 0.2);
-    }
-    .header h1 { font-size: 1.5rem; color: #7dd3fc; }
-    .logout { background: rgba(239, 68, 68, 0.2); border: 1px solid rgba(239, 68, 68, 0.4); }
-    .logout:hover { background: rgba(239, 68, 68, 0.35); }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 1.2rem;
-      margin-bottom: 2rem;
-    }
-    .dept-card {
-      background: linear-gradient(145deg, rgba(15, 23, 42, 0.9), rgba(30, 41, 59, 0.7));
-      border: 1px solid rgba(100, 180, 255, 0.25);
-      border-radius: 14px;
-      padding: 1.3rem;
-      cursor: pointer;
-      transition: all 0.25s;
-      position: relative;
-    }
-    .dept-card::before {
-      content: '';
-      position: absolute;
-      top: 0; left: 0; right: 0; height: 3px;
-      background: linear-gradient(90deg, #0ea5e9, #6366f1, #a855f7);
-    }
-    .dept-card:hover, .dept-card.active {
-      transform: translateY(-4px);
-      border-color: rgba(100, 180, 255, 0.6);
-      box-shadow: 0 8px 30px rgba(0, 150, 255, 0.25);
-    }
-    .dept-card.active { border-color: #38bdf8; box-shadow: 0 0 25px rgba(56, 189, 248, 0.4); }
-    .dept-icon { font-size: 1.8rem; margin-bottom: 0.5rem; }
-    .dept-card h3 { font-size: 1.1rem; margin-bottom: 0.3rem; color: #e0f2fe; }
-    .badge { display: inline-block; padding: 0.15rem 0.5rem; border-radius: 999px; font-size: 0.75rem; margin-top: 0.4rem; }
-    .badge.pending { background: rgba(251, 191, 36, 0.2); color: #fbbf24; }
-    .badge.approved { background: rgba(34, 197, 94, 0.2); color: #4ade80; }
-    .panel {
-      background: rgba(15, 23, 42, 0.85);
-      border: 1px solid rgba(100, 180, 255, 0.2);
-      border-radius: 14px;
-      padding: 1.5rem;
-      margin-top: 1rem;
-    }
-    .panel h2 { color: #7dd3fc; margin-bottom: 1rem; font-size: 1.2rem; }
-    .task-form { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1rem; }
-    .task-form input, .task-form select { flex: 1; min-width: 160px; margin: 0; }
-    .task-item {
-      background: rgba(30, 41, 59, 0.6);
-      padding: 0.9rem 1rem;
-      border-radius: 8px;
-      margin-bottom: 0.6rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 1rem;
-    }
-    .task-item.approved { border-left: 3px solid #22c55e; }
-    .task-item.pending { border-left: 3px solid #fbbf24; }
-    .task-item.rejected { border-left: 3px solid #ef4444; opacity: 0.7; }
-    .task-actions { display: flex; gap: 0.4rem; }
-    .hidden { display: none !important; }
-  </style>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Polaris | Project Control Center</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./app.js" defer></script>
 </head>
 <body>
-  <div id="login" class="login-screen">
-    <div class="login-box">
-      <h1>Control Center</h1>
-      <p>Sign in to assign and approve department tasks</p>
-      <input type="text" id="username" placeholder="Username" value="admin">
-      <input type="password" id="password" placeholder="Password" value="demo">
-      <button onclick="login()">Sign In</button>
+  <section id="login-view" class="login-view">
+    <div class="login-brand"><span class="brand-mark">P</span><span>POLARIS GROUP</span></div>
+    <div class="login-card">
+      <p class="eyebrow">PROJECT CONTROL CENTER</p>
+      <h1>Welcome back.</h1>
+      <p class="muted">Sign in to your authorized company workspace.</p>
+      <form id="login-form">
+        <label for="username">Username</label>
+        <input id="username" name="username" autocomplete="username" maxlength="80" required>
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" maxlength="128" required>
+        <button id="login-button" type="submit" class="primary wide">Sign in</button>
+      </form>
+      <p id="login-message" class="message" role="status" aria-live="polite"></p>
     </div>
-  </div>
+    <p class="login-foot muted">Authorized personnel only · Polaris Group</p>
+  </section>
 
-  <div id="dash" class="dashboard">
-    <div class="header">
-      <h1>Project Control Center</h1>
-      <button class="logout" onclick="logout()">Sign Out</button>
-    </div>
-
-    <div class="grid" id="deptGrid"></div>
-
-    <div class="panel">
-      <h2>Assign Task to Department</h2>
-      <div class="task-form">
-        <select id="taskDept"></select>
-        <input type="text" id="taskTitle" placeholder="Task description">
-        <button onclick="addTask()">Assign Task</button>
+  <div id="workspace" class="workspace" hidden>
+    <aside class="sidebar">
+      <div class="sidebar-brand"><span class="brand-mark">P</span><div><strong>POLARIS</strong><span>CONTROL CENTER</span></div></div>
+      <nav aria-label="Workspace navigation">
+        <p class="nav-label">WORKSPACE</p>
+        <button id="nav-overview" type="button" class="nav-item active">Overview</button>
+        <button id="nav-projects" type="button" class="nav-item">Projects</button>
+        <button id="nav-audit" type="button" class="nav-item admin-only">Approval history</button>
+        <p class="nav-label departments-label">DEPARTMENTS</p>
+        <div id="department-nav"></div>
+      </nav>
+      <div class="sidebar-foot">
+        <span class="connection-dot"></span>
+        <span id="connection-text">Connected</span>
       </div>
-      <p style="color:#64748b;font-size:0.85rem">Tasks start as <strong>Pending</strong>. Departments can only execute after you click Approve.</p>
-    </div>
+    </aside>
+    <main>
+      <header class="topbar">
+        <div><p class="eyebrow">POLARIS GROUP</p><h1>Project Control Center</h1></div>
+        <div class="account">
+          <div class="account-info"><strong id="account-name"></strong><small id="account-role"></small></div>
+          <button type="button" id="logout" class="secondary">Sign out</button>
+        </div>
+      </header>
+      <div class="content">
+        <p id="message" class="message" role="status" aria-live="polite"></p>
+        <section id="overview-page">
+          <div class="section-head">
+            <div><h2 id="overview-heading">Project overview</h2><p class="muted" id="overview-subtitle">Monitor tasks and departmental approvals.</p></div>
+            <button type="button" id="refresh" class="secondary">Refresh</button>
+          </div>
+          <div id="metrics" class="metrics" aria-label="Task summary"></div>
+          <section class="panel admin-only" id="assign-panel">
+            <div class="panel-head"><div><h3>Assign a task</h3><p class="muted">Every new task requires administrator approval before execution.</p></div></div>
+            <form id="task-form" class="task-form">
+              <div><label for="task-project">Project</label><select id="task-project" required></select></div>
+              <div><label for="task-dept">Department</label><select id="task-dept" required></select></div>
+              <div class="task-name"><label for="task-title">Task description</label><input id="task-title" maxlength="500" required placeholder="Describe the work"></div>
+              <div><label for="task-priority">Priority</label><select id="task-priority"><option value="normal">Normal</option><option value="low">Low</option><option value="high">High</option><option value="urgent">Urgent</option></select></div>
+              <div><label for="task-due">Due date (optional)</label><input id="task-due" type="date"></div>
+              <button type="submit" class="primary" id="assign-button">Assign task</button>
+            </form>
+            <p id="no-project-hint" class="muted" hidden>Create a project in the Projects section before assigning tasks.</p>
+          </section>
+          <section class="panel">
+            <div class="panel-head table-head"><div><h3 id="tasks-heading">All tasks</h3><p id="task-count" class="muted"></p></div><div class="filters">
+              <input id="task-search" placeholder="Search tasks" aria-label="Search tasks">
+              <select id="filter-project" aria-label="Filter by project"></select>
+              <select id="filter-status" aria-label="Filter by status"><option value="">All statuses</option><option value="pending">Pending</option><option value="approved">Approved</option><option value="in_progress">In progress</option><option value="completed">Completed</option><option value="rejected">Rejected</option></select>
+            </div></div>
+            <div class="table-wrap">
+              <table><thead><tr><th>Task / project</th><th>Department</th><th>Priority</th><th>Due</th><th>Status</th><th>Action</th></tr></thead><tbody id="task-list"></tbody></table>
+            </div>
+          </section>
+        </section>
 
-    <div class="panel" id="deptPanel" class="hidden">
-      <h2 id="deptTitle">Department Tasks</h2>
-      <div id="taskList"></div>
-    </div>
+        <section id="projects-page" hidden>
+          <div class="section-head"><div><h2>Projects</h2><p class="muted">Project register across company operations.</p></div></div>
+          <section class="panel admin-only">
+            <div class="panel-head"><div><h3>Create a project</h3></div></div>
+            <form class="project-form" id="project-form">
+              <div><label for="project-title">Project name</label><input id="project-title" maxlength="150" required placeholder="Project name"></div>
+              <div><label for="project-company">Company / business unit</label><input id="project-company" maxlength="150" required placeholder="Company name"></div>
+              <button type="submit" class="primary">Create project</button>
+            </form>
+          </section>
+          <section class="panel"><div class="panel-head"><h3>Project register</h3></div>
+            <div class="table-wrap"><table><thead><tr><th>Project</th><th>Company / business unit</th><th>Tasks</th><th>Completed</th></tr></thead><tbody id="project-list"></tbody></table></div>
+          </section>
+        </section>
+
+        <section id="audit-page" hidden>
+          <div class="section-head"><div><h2>Approval history</h2><p class="muted">Latest 100 recorded project, task and approval events.</p></div><button id="refresh-audit" type="button" class="secondary">Refresh</button></div>
+          <section class="panel">
+            <div class="table-wrap"><table><thead><tr><th>Time</th><th>Account</th><th>Action</th><th>Record</th><th>Details</th></tr></thead><tbody id="audit-list"></tbody></table></div>
+          </section>
+        </section>
+      </div>
+    </main>
   </div>
-
-  <script>
-    const departments = [
-      { id: 'finance', name: 'Finance', icon: '💰' },
-      { id: 'hr', name: 'HR / Resources', icon: '👥' },
-      { id: 'eng', name: 'Engineering', icon: '🚀' },
-      { id: 'ops', name: 'Operations', icon: '⚙️' },
-      { id: 'mkt', name: 'Marketing', icon: '📣' },
-      { id: 'proc', name: 'Procurement', icon: '📦' },
-      { id: 'risk', name: 'Risk & Reporting', icon: '🛡️' },
-      { id: 'docs', name: 'Document Mgmt', icon: '📁' }
-    ];
-
-    let tasks = JSON.parse(localStorage.getItem('pmTasks') || '[]');
-    let selectedDept = null;
-
-    function renderDepts() {
-      const grid = document.getElementById('deptGrid');
-      grid.innerHTML = departments.map(d => {
-        const pending = tasks.filter(t => t.dept === d.id && t.status === 'pending').length;
-        const approved = tasks.filter(t => t.dept === d.id && t.status === 'approved').length;
-        return `
-          <div class="dept-card" onclick="selectDept('${d.id}')">
-            <div class="dept-icon">${d.icon}</div>
-            <h3>${d.name}</h3>
-            ${pending ? `<span class="badge pending">${pending} pending</span>` : ''}
-            ${approved ? `<span class="badge approved">${approved} approved</span>` : ''}
-          </div>
-        `;
-      }).join('');
-
-      const sel = document.getElementById('taskDept');
-      sel.innerHTML = departments.map(d => `<option value="${d.id}">${d.name}</option>`).join('');
-    }
-
-    function selectDept(id) {
-      selectedDept = id;
-      const dept = departments.find(d => d.id === id);
-      document.querySelectorAll('.dept-card').forEach(c => c.classList.remove('active'));
-      event.currentTarget.classList.add('active');
-      document.getElementById('deptTitle').textContent = dept.name + ' Tasks';
-      document.getElementById('deptPanel').classList.remove('hidden');
-      renderTasks();
-    }
-
-    function renderTasks() {
-      const list = document.getElementById('taskList');
-      const deptTasks = tasks.filter(t => t.dept === selectedDept);
-      if (!deptTasks.length) {
-        list.innerHTML = '<p style="color:#64748b">No tasks assigned yet.</p>';
-        return;
-      }
-      list.innerHTML = deptTasks.map((t, idx) => {
-        const globalIdx = tasks.indexOf(t);
-        return `
-          <div class="task-item ${t.status}">
-            <div>
-              <strong>${t.title}</strong><br>
-              <small style="color:#94a3b8">Status: ${t.status.toUpperCase()}</small>
-            </div>
-            <div class="task-actions">
-              ${t.status === 'pending' ? `
-                <button class="small approve" onclick="setStatus(${globalIdx}, 'approved')">Approve</button>
-                <button class="small reject" onclick="setStatus(${globalIdx}, 'rejected')">Reject</button>
-              ` : ''}
-              ${t.status === 'approved' ? `<span style="color:#4ade80;font-size:0.85rem">Ready to execute</span>` : ''}
-              <button class="small reject" onclick="deleteTask(${globalIdx})">Delete</button>
-            </div>
-          </div>
-        `;
-      }).join('');
-    }
-
-    function addTask() {
-      const dept = document.getElementById('taskDept').value;
-      const title = document.getElementById('taskTitle').value.trim();
-      if (!title) return alert('Enter a task description');
-      tasks.push({ dept, title, status: 'pending', id: Date.now() });
-      localStorage.setItem('pmTasks', JSON.stringify(tasks));
-      document.getElementById('taskTitle').value = '';
-      renderDepts();
-      if (selectedDept === dept) renderTasks();
-    }
-
-    function setStatus(idx, status) {
-      tasks[idx].status = status;
-      localStorage.setItem('pmTasks', JSON.stringify(tasks));
-      renderDepts();
-      renderTasks();
-    }
-
-    function deleteTask(idx) {
-      tasks.splice(idx, 1);
-      localStorage.setItem('pmTasks', JSON.stringify(tasks));
-      renderDepts();
-      renderTasks();
-    }
-
-    function login() {
-      document.getElementById('login').style.display = 'none';
-      document.getElementById('dash').style.display = 'block';
-      renderDepts();
-    }
-
-    function logout() {
-      document.getElementById('dash').style.display = 'none';
-      document.getElementById('login').style.display = 'flex';
-    }
-  </script>
 </body>
 </html>
